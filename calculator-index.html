@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body{display:flex;flex-direction:column;align-items:center;margin-top:50px;font-family:Arial;background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh}
+    #display{width:220px;height:50px;font-size:28px;text-align:right;margin-bottom:10px;background:#111;color:#0f0;border:none;border-radius:10px;padding:0 10px}
+    button{width:55px;height:55px;font-size:20px;margin:2px;cursor:pointer;border:none;border-radius:12px;background:white;color:#333;font-weight:bold} button:hover{background:#ffd166;transform:scale(1.05)}
+</style>
+</head>
+<body>
+    <input id="display" readonly>
+    <div>
+        <button>7</button><button>8</button><button>9</button><button>/</button>
+    </div>
+    <div>
+        <button>4</button><button>5</button><button>6</button><button>*</button>
+    </div>
+    <div>
+        <button>1</button><button>2</button><button>3</button><button>-</button>
+    </div>
+    <div>
+        <button>0</button><button>C</button><button>=</button><button>+</button>
+    </div>
+        <script>
+        let display = document.getElementById("display");
+        document.querySelectorAll("button").forEach(btn => {
+            btn.onclick = () => {
+                if (btn.textContent === "C") display.value = "";
+                else if (btn.textContent === "=") display.value = eval(display.value);
+                else display.value += btn.textContent;
+            };
+        });
+        </script>
+    
+</body>
+</html>
